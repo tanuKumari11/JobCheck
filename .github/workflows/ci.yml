@@ -17,6 +17,17 @@ jobs:
           cache: maven
       - run: mvn -B verify
         working-directory: backend
+      # The same image that Render builds. It must start and answer.
+      - name: Build and start the Docker image
+        run: |
+          docker build -t jobcheck backend
+          docker run -d --name app --memory 512m -p 8080:8080 jobcheck
+          for i in $(seq 60); do
+            curl -sf http://localhost:8080/api/health && exit 0
+            sleep 2
+          done
+          docker logs app
+          exit 1
 
   frontend:
     runs-on: ubuntu-latest

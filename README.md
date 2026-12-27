@@ -2,7 +2,9 @@
 
 Paste a job message or upload an offer letter. JobCheck finds the warning signs of a fake job, marks the words, and explains each one in English or Hindi.
 
-**Live demo:** ADD-YOUR-VERCEL-LINK · **Video:** ADD-YOUR-VIDEO-LINK
+**Live demo:** https://jobcheck-tanu.onrender.com · **API docs:** https://jobcheck-api-8ci2.onrender.com/swagger-ui.html
+
+The demo runs on a free server that sleeps when nobody uses it. The website opens at once; checking your own message may take about a minute the first time.
 
 ## What it does
 

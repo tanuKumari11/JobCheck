@@ -20,5 +20,22 @@ services:
         sync: false
       - key: MODERATOR_PASSWORD
         sync: false
+      # Only this website may call the API from a browser
       - key: FRONTEND_URL
-        sync: false
+        value: https://jobcheck-tanu.onrender.com
+
+  - type: web
+    name: jobcheck-tanu
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL
+        value: https://jobcheck-api-8ci2.onrender.com
+      - key: VITE_GITHUB_URL
+        value: https://github.com/tanuKumari11/JobCheck
+      - key: VITE_LINKEDIN_URL
+        value: https://www.linkedin.com/in/tanu-kumari2711

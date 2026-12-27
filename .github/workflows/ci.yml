@@ -23,7 +23,7 @@ jobs:
           docker build -t jobcheck backend
           docker run -d --name app --memory 512m -p 8080:8080 jobcheck
           for i in $(seq 60); do
-            curl -sf http://localhost:8080/api/health && exit 0
+            curl -sf http://localhost:8080/api/health && docker logs app | grep "Started" && exit 0
             sleep 2
           done
           docker logs app

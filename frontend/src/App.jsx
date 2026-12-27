@@ -17,7 +17,7 @@ function useServer() {
     if (!API_URL) return undefined;
     let stopped = false;
     (async () => {
-      for (let attempt = 0; attempt < 40 && !stopped; attempt++) {
+      for (let attempt = 0; attempt < 100 && !stopped; attempt++) {
         try {
           await api('/api/health');
           if (!stopped) setServer('ready');

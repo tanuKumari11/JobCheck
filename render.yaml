@@ -20,9 +20,24 @@ services:
         sync: false
       - key: MODERATOR_PASSWORD
         sync: false
+      - key: CACHE_TYPE
+        value: redis
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: jobcheck-cache
+          property: connectionString
       # Only this website may call the API from a browser
       - key: FRONTEND_URL
         value: https://jobcheck-tanu.onrender.com
+
+  # Render's free Redis-compatible store. The empty list means only our own services can reach it.
+  - type: keyvalue
+    name: jobcheck-cache
+    plan: free
+    region: singapore
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
 
   - type: web
     name: jobcheck-tanu

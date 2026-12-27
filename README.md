@@ -37,7 +37,7 @@ Java 21, Spring Boot 3, Spring Security with JWT, Spring Data JPA and Hibernate,
 - **Cached statistics.** Every visitor sees them, but they change only when a moderator decides.
 - **A scheduled job** deletes reports that were not approved within 30 days.
 
-- **Redis and Kafka are optional.** The free live demo runs without them, using memory and a background thread. `CACHE_TYPE=redis` and `KAFKA_ENABLED=true` switch them on. The Kafka consumer can receive a message twice without writing it twice.
+- **Redis and Kafka are optional.** The live demo uses Redis, and a background thread in place of Kafka. If Redis is down, the app asks the database instead. `CACHE_TYPE=redis` and `KAFKA_ENABLED=true` switch them on. The Kafka consumer can receive a message twice without writing it twice.
 
 ## How it is tested
 

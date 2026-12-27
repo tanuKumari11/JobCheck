@@ -56,7 +56,7 @@ Resume mein sirf woh likhna jo tum bina dekhe samjha sako.
 
 **Isme nahi hai:** Microservices, Kubernetes, AWS. Inhe is project ke naam par resume mein mat likhna.
 
-**Redis aur Kafka ke baare mein sach:** live demo mein yeh band hain. Bolo: "Live demo free server par hai, isliye wahan in-memory cache aur background thread chalta hai. Redis aur Kafka Docker mein chalte hain, aur ek environment variable se on hote hain."
+**Redis aur Kafka ke baare mein sach:** Redis live demo mein chalta hai. Kafka live demo mein band hai. Bolo: "Kafka ka producer aur consumer bana hai aur GitHub Actions mein asli Kafka par test hota hai. Live demo free server par hai, isliye wahan Kafka ki jagah background thread chalta hai. Ek environment variable se Kafka on hota hai."
 
 ## Khud karne wale badlaav
 
@@ -107,6 +107,9 @@ Moderator ka decision save rehta hai, error log mein jaata hai, par audit log ki
 
 **Do servers hon toh kya tootega?**
 Cache aur `RateLimiter` har server ki apni memory mein hain, toh numbers alag ho sakte hain. Cache ke liye `CACHE_TYPE=redis` kar dungi. `RateLimiter` ko bhi Redis mein le jaana padega, woh abhi nahi kiya hai.
+
+**Redis band ho jaye toh?**
+App chalta rehta hai. `AppConfig` mein `LoggingCacheErrorHandler` error ko log karta hai aur data database se aata hai. Test: `RedisDownTest`.
 
 **Kafka same message do baar de toh?**
 `AuditLog.reportId` unique hai. Doosri baar save hota hi nahi, aur `AuditWriter` error ko chup-chaap chhod deta hai. Ise idempotent consumer kehte hain.
